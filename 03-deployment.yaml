@@ -11,6 +11,7 @@ spec:
 
   template:
     metadata:
+      name: nginx-dep-pod
       labels: 
         app: nginx
     spec:
