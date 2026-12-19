@@ -312,14 +312,4 @@ After completing this practical, you will understand:
 **Answer:** Once the required number of successful completions is reached, Kubernetes marks the Job as Complete. The completed Pod is generally retained so that its status and logs can be inspected until the Job or Pod is deleted.
 ```
 
----
-
-**Folder structure:**
-
-```text
-06-job/
-├── job.yaml
-└── README.md
-```
-
 **Important:** Your Job's Pod may show `Completed` rather than `Running` after the 10-second sleep. This is the expected behavior because Jobs are designed to finish their tasks.
