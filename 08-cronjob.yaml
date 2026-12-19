@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: demo-cronjob
+  namespace: nginx
+spec:
+  schedule: "*/1 * * * *"
+  jobTemplate:
+    spec:
+      completions: 1
+      parallelism: 1
+      template:
+        metadata:
+          labels:
+            app: cron-batch-task
+        spec:
+          containers:
+            - name: batch-container
+              image: busybox:latest
+              command: ["sh", "-c", "echo Hello Dosto! && sleep 10"]
+          restartPolicy: Never
