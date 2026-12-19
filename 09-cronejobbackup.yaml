@@ -1,0 +1,41 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: backup-cronjob
+  namespace: nginx
+spec:
+  schedule: "*/1 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      completions: 1
+      parallelism: 1
+      template:
+        metadata:
+          labels:
+            app: backup-task
+        spec:
+          containers:
+            - name: backup-container
+              image: busybox:latest
+              command:
+                - sh
+                - -c
+                - >
+                  TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+                  BACKUP_FILE="/backup/backup-${TIMESTAMP}.txt"
+
+                  echo "Starting backup..."
+                  echo "Application backup data" > "$BACKUP_FILE"
+                  echo "Backup created at: $(date)" >> "$BACKUP_FILE"
+                  echo "Backup completed: $BACKUP_FILE"
+              volumeMounts:
+                - name: backup-storage
+                  mountPath: /backup
+          volumes:
+            - name: backup-storage
+              persistentVolumeClaim:
+                claimName: backup-pvc
+          restartPolicy: Never
